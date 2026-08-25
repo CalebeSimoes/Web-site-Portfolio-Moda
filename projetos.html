@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projetos | Carolina Martinez Fraiz</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Swiper CSS (Para o Carrossel) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <!-- Ícones e Fontes -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { light: '#f5f5f5', dark: '#1a1a1a', accent: '#8b7355' }
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Playfair Display', 'serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-light text-brand-dark font-sans antialiased selection:bg-brand-accent selection:text-white">
+
+    <!-- Navegação Principal -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="index.html" class="font-serif text-xl tracking-widest uppercase font-bold hover:text-brand-accent transition">Carolina M. Fraiz</a>
+                <div class="hidden md:flex space-x-10">
+                    <a href="index.html" class="text-sm uppercase tracking-wider font-medium hover:text-brand-accent transition-colors"><i class="fas fa-arrow-left mr-2"></i> Voltar ao Início</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header com Vídeo de Fundo (Editorial) -->
+    <header class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden flex items-center justify-center h-[60vh]">
+        <div class="absolute inset-0 z-0">
+            <!-- DICA CALEBE: Pode trocar este vídeo por um making of ou desfile dela -->
+            <video autoplay loop muted playsinline class="w-full h-full object-cover opacity-40">
+                <source src="https://cdn.pixabay.com/video/2021/08/25/86274-593671404_large.mp4" type="video/mp4">
+            </video>
+            <div class="absolute inset-0 bg-brand-dark/30"></div>
+        </div>
+        <div class="relative z-10 text-center text-white px-4">
+            <h2 class="text-sm md:text-base tracking-[0.4em] uppercase text-gray-300 mb-4">Acervo & Editoriais</h2>
+            <h1 class="text-5xl md:text-7xl font-serif font-bold tracking-tight">Projetos em Detalhes</h1>
+        </div>
+    </header>
+
+    <!-- Menu Sticky Interno (Navegação rápida entre projetos) -->
+    <div class="sticky top-20 z-40 bg-brand-dark text-white shadow-lg border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 overflow-x-auto">
+            <div class="flex items-center space-x-8 h-14 whitespace-nowrap text-sm uppercase tracking-widest font-medium">
+                <a href="#trapulco" class="hover:text-brand-accent transition">01. Bolsas Trapulco</a>
+                <span class="text-gray-600">|</span>
+                <a href="#passarela" class="hover:text-brand-accent transition">02. Coleção Tecido Plano</a>
+                <span class="text-gray-600">|</span>
+                <a href="#drop" class="hover:text-brand-accent transition">03. Criação de Marca & Drop</a>
+            </div>
+        </div>
+    </div>
+
+    <main class="bg-white">
+        
+        <!-- ==============================================
+             PROJETO 1: BOLSAS TRAPULCO (COM CARROSSEL)
+        =============================================== -->
+        <section id="trapulco" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-gray-200">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <!-- Coluna de Texto e Ficha Técnica -->
+                <div class="lg:col-span-4 flex flex-col justify-center">
+                    <span class="text-brand-accent uppercase tracking-widest font-bold text-sm mb-3">Acessórios / FMU & FAM</span>
+                    <h2 class="text-4xl font-serif font-bold mb-6">Bolsas em Trapulco</h2>
+                    <!-- DICA CALEBE: Insira o texto descritivo real aqui -->
+                    <p class="text-gray-600 text-lg leading-relaxed mb-8">
+                        Desenvolvimento e confecção manual de bolsas semi-circulares. Este projeto explorou a técnica de trapulco para criar volumetria acolchoada, unindo estética e funcionalidade em alças vazadas, culminando em uma apresentação rica em texturas durante o desfile.
+                    </p>
+                    
+                    <!-- Ficha Técnica -->
+                    <div class="bg-brand-light p-6 rounded-sm border border-gray-100">
+                        <h4 class="font-serif font-bold text-xl mb-4 border-b pb-2">Ficha Técnica</h4>
+                        <ul class="space-y-3 text-sm">
+                            <li><span class="font-bold text-gray-900 uppercase">Técnica:</span> Trapulco / Acolchoamento</li>
+                            <li><span class="font-bold text-gray-900 uppercase">Atuação:</span> Design, Modelagem e Confecção</li>
+                            <li><span class="font-bold text-gray-900 uppercase">Exibição:</span> Passarela Acadêmica</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Coluna do Carrossel (Swiper) -->
+                <div class="lg:col-span-8 relative">
+                    <!-- Swiper -->
+                    <div class="swiper mySwiper w-full h-[500px] lg:h-[600px] bg-gray-100 rounded-sm overflow-hidden">
+                        <div class="swiper-wrapper">
+                            <!-- Slide 1 -->
+                            <div class="swiper-slide">
+                                <!-- DICA CALEBE: Mude para sua foto -->
+                                <img src="fotos/WhatsApp Image 2026-08-24 at 22.08.26.jpeg" class="w-full h-full object-cover">
+                            </div>
+                            <!-- Slide 2 -->
+                            <div class="swiper-slide">
+                                <img src="fotos/WhatsApp Image 2026-08-24 at 22.08.27.jpeg" class="w-full h-full object-cover">
+                            </div>
+                            <!-- Slide 3 -->
+                            <div class="swiper-slide">
+                                <img src="fotos/WhatsApp Image 2026-08-24 at 22.08.28.jpeg" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                        <!-- Controles do Swiper -->
+                        <div class="swiper-button-next !text-brand-accent"></div>
+                        <div class="swiper-button-prev !text-brand-accent"></div>
+                        <div class="swiper-pagination"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================
+             PROJETO 2: PASSARELA (TEXTO + VÍDEO/MAKING OF)
+        =============================================== -->
+        <section id="passarela" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-gray-200">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-accent uppercase tracking-widest font-bold text-sm mb-3 block">Passarela / FAM</span>
+                <h2 class="text-4xl lg:text-5xl font-serif font-bold mb-6">Coleção Tecido Plano</h2>
+                <!-- DICA CALEBE: Insira o texto do conceito do desfile aqui -->
+                <p class="text-gray-600 text-lg leading-relaxed">
+                    Do conceito à passarela. Uma exploração de tecidos planos, trazendo alfaiataria desconstruída, correntes e uma estética dark/acetinada. A coleção exigiu precisão de modelagem e coordenação frenética nos bastidores.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <!-- Imagem Destaque (ou Vídeo de Processo se tiver) -->
+                <div class="h-[600px] w-full">
+                    <!-- DICA CALEBE: Você pode usar a tag <video controls> aqui caso tenha um vídeo do desfile, ou apenas a foto -->
+                    <img src="fotos/WhatsApp Image 2026-08-24 at 22.08.31 (1).jpeg" alt="Desfile Destaque" class="w-full h-full object-cover rounded-sm grayscale hover:grayscale-0 transition duration-700">
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4 h-full">
+                    <img src="fotos/WhatsApp Image 2026-08-24 at 22.08.29 (1).jpeg" class="w-full h-[290px] object-cover rounded-sm">
+                    <img src="fotos/WhatsApp Image 2026-08-24 at 22.08.30 (1).jpeg" class="w-full h-[290px] object-cover rounded-sm">
+                    <img src="fotos/WhatsApp Image 2026-08-24 at 22.08.35.jpeg" class="w-full h-[290px] object-cover rounded-sm col-span-2">
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================
+             PROJETO 3: MARCA & DROP (MASONRY GRID)
+        =============================================== -->
+        <section id="drop" class="py-24 bg-brand-light">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-16 flex flex-col md:flex-row md:items-end justify-between">
+                    <div class="max-w-2xl">
+                        <span class="text-brand-accent uppercase tracking-widest font-bold text-sm mb-3 block">Direção Criativa / Drop</span>
+                        <h2 class="text-4xl lg:text-5xl font-serif font-bold mb-6">Criação de Marca & Drop</h2>
+                        <!-- DICA CALEBE: Texto do Drop -->
+                        <p class="text-gray-600 text-lg leading-relaxed">
+                            Construção de identidade visual e desenvolvimento focado em malharia. Este drop apresenta vestidos em veludo com decote ombro a ombro e mangas translúcidas, capturados em um ensaio imersivo na natureza, refletindo as etapas de precificação, produção e direção de arte.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- MASONRY GRID (Grid estilo Pinterest) -->
+                <!-- As colunas ajustam automaticamente (1 no mobile, 2 no tablet, 3 no PC) -->
+                <div class="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+                    
+                    <!-- DICA CALEBE: Adicione quantas fotos quiser nesta estrutura -->
+                    <div class="break-inside-avoid overflow-hidden rounded-sm group">
+                        <img src="fotos/WhatsApp Image 2026-08-24 at 22.25.40.jpeg" class="w-full h-auto object-cover transition duration-500 group-hover:scale-105">
+                    </div>
+                    
+                    <div class="break-inside-avoid overflow-hidden rounded-sm group">
+                        <img src="fotos/WhatsApp Image 2026-08-24 at 22.29.45 (1).jpeg" class="w-full h-auto object-cover transition duration-500 group-hover:scale-105">
+                    </div>
+                    
+                    <div class="break-inside-avoid overflow-hidden rounded-sm group">
+                        <img src="fotos/WhatsApp Image 2026-08-24 at 22.29.46.jpeg" class="w-full h-auto object-cover transition duration-500 group-hover:scale-105">
+                    </div>
+                    
+                    <!-- Mais fotos do Drop (basta duplicar a estrutura acima) -->
+                    <div class="break-inside-avoid overflow-hidden rounded-sm group">
+                        <img src="fotos/WhatsApp Image 2026-08-24 at 22.29.45.jpeg" class="w-full h-auto object-cover transition duration-500 group-hover:scale-105">
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Contato Footer -->
+    <footer class="bg-brand-dark text-white py-16">
+        <!-- Mantivemos o footer igual ao da página inicial -->
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h2 class="text-4xl font-serif mb-8">Gostou dos detalhes?</h2>
+            <div class="flex justify-center mt-4 mb-8">
+                <a href="index.html#contato" class="border border-white px-8 py-3 uppercase tracking-widest text-sm hover:bg-white hover:text-brand-dark transition-colors">Entre em contato</a>
+            </div>
+            <p class="text-base text-gray-400 mt-12 border-t border-gray-800 pt-10">
+                &copy; 2026 Carolina Martinez Fraiz. Todos os direitos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Swiper JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- Scripts de Inicialização -->
+    <script>
+        // Inicializa o Carrossel Swiper
+        var swiper = new Swiper(".mySwiper", {
+            spaceBetween: 30,
+            centeredSlides: true,
+            loop: true, // Faz o carrossel ser infinito
+            autoplay: {
+                delay: 3500, // Passa a imagem a cada 3.5 segundos
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+        });
+    </script>
+</body>
+</html>
