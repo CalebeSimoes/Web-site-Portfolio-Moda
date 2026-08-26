@@ -3,31 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Carolina Martinez Fraiz | Portfólio de Moda</title>
-    <!-- Framework Tailwind CSS via CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Ícones FontAwesome -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <title>Carolina Martinez Fraiz | Produto, PCP e Design de Moda</title>
+    <meta name="description" content="Portfólio de Carolina Martinez Fraiz com experiência em desenvolvimento de produto, PCP, showroom, e-commerce e design de moda.">
+    <meta name="theme-color" content="#f5f5f5">
+    <meta property="og:title" content="Carolina Martinez Fraiz | Produto, PCP e Design de Moda">
+    <meta property="og:description" content="Desenvolvimento de produto, planejamento da produção, showroom, e-commerce e design de moda.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Carolina Martinez Fraiz | Produto, PCP e Design de Moda">
+    <meta name="twitter:description" content="Desenvolvimento de produto, planejamento da produção, showroom, e-commerce e design de moda.">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="styles.css">
     <!-- Fontes do Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
     
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            light: '#f5f5f5',
-                            dark: '#1a1a1a',
-                            accent: '#8b7355'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
-                    }
-                }
-            }
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": "Carolina Martinez Fraiz",
+            "jobTitle": "Estudante de Design de Moda",
+            "sameAs": ["https://linkedin.com/in/carolina-martinez-fraiz-6a53562b7"],
+            "knowsAbout": ["Desenvolvimento de produto", "Planejamento e Controle da Produção", "Showroom", "E-commerce", "Design de moda"]
         }
     </script>
     <style>
@@ -46,15 +45,27 @@
         .project-card:hover .project-img {
             transform: scale(1.05);
         }
+        section[id], footer[id] { scroll-margin-top: 6rem; }
+        :focus-visible { outline: 3px solid #8b7355; outline-offset: 4px; }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
 </head>
 <body class="bg-brand-light text-brand-dark font-sans antialiased selection:bg-brand-accent selection:text-white">
 
+    <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:bg-white focus:px-4 focus:py-3 focus:shadow-lg">Pular para o conteúdo</a>
+
     <!-- Navegação -->
-    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-200 transition-all duration-300" id="navbar">
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-200 transition-all duration-300" id="navbar" aria-label="Navegação principal">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-24">
-                <a href="#" class="font-serif text-2xl tracking-widest uppercase font-bold">Carolina M. Fraiz</a>
+                <a href="index.html" class="font-serif text-xl sm:text-2xl tracking-widest uppercase font-bold">Carolina M. Fraiz</a>
                 <div class="hidden md:flex space-x-10">
                     <a href="#sobre" class="text-base uppercase tracking-wider font-medium hover:text-brand-accent transition-colors">Sobre</a>
                     <!-- Atualizado para projetos.html -->
@@ -63,13 +74,13 @@
                     <a href="#contato" class="text-base uppercase tracking-wider font-medium hover:text-brand-accent transition-colors">Contato</a>
                 </div>
                 <!-- Menu Mobile Botão -->
-                <button class="md:hidden text-3xl focus:outline-none" onclick="toggleMenu()">
-                    <i class="fas fa-bars"></i>
+                <button id="menu-button" type="button" class="md:hidden rounded-sm border border-gray-300 px-4 py-2 text-sm font-semibold uppercase tracking-widest" onclick="toggleMenu()" aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menu">
+                    <span id="menu-label" aria-hidden="true">Menu</span>
                 </button>
             </div>
         </div>
         <!-- Menu Mobile Dropdown -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-200 px-4 pt-4 pb-6 space-y-4">
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-200 px-4 pt-4 pb-6 space-y-4" aria-label="Menu mobile">
             <a href="#sobre" class="block text-lg uppercase tracking-wider font-medium hover:text-brand-accent">Sobre</a>
             <!-- Atualizado para projetos.html -->
             <a href="projetos.html" class="block text-lg uppercase tracking-wider font-medium hover:text-brand-accent">Projetos</a>
@@ -78,31 +89,57 @@
         </div>
     </nav>
 
+    <main id="conteudo">
+
     <!-- Header / Hero Section -->
     <header class="relative pt-40 pb-28 lg:pt-56 lg:pb-40 overflow-hidden flex items-center justify-center min-h-screen">
         <div class="absolute inset-0 z-0 opacity-10">
             <!-- Fundo decorativo -->
-            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover" alt="Fashion background texture">
+            <img src="assets/textura-hero.jpg" class="w-full h-full object-cover" alt="" width="720" height="1280" fetchpriority="high">
         </div>
         <div class="relative z-10 max-w-7xl mx-auto px-4 text-center">
-            <h2 class="text-base md:text-lg tracking-[0.3em] uppercase text-gray-500 mb-6 fade-in">Portfólio Criativo</h2>
-            <h1 class="text-6xl md:text-8xl font-serif font-bold mb-8 tracking-tight fade-in delay-100">Carolina Martinez Fraiz</h1>
+            <p class="text-base md:text-lg tracking-[0.3em] uppercase text-gray-500 mb-6 fade-in">Produto &bull; Produção &bull; Design</p>
+            <h1 class="text-5xl sm:text-6xl md:text-8xl font-serif font-bold mb-8 tracking-tight fade-in delay-100">Carolina Martinez Fraiz</h1>
             <p class="mt-6 text-xl md:text-2xl font-light text-gray-600 max-w-3xl mx-auto fade-in delay-200 leading-relaxed">
-                Design de Moda <span class="mx-3 text-brand-accent">&bull;</span> Desenvolvimento de Produto <span class="mx-3 text-brand-accent">&bull;</span> PCP
+                Desenvolvimento de Produto <span class="mx-3 text-brand-accent">&bull;</span> PCP <span class="mx-3 text-brand-accent">&bull;</span> Design de Moda
             </p>
-            <div class="mt-12 fade-in delay-200">
-                <!-- Atualizado para projetos.html -->
-                <a href="projetos.html" class="inline-block border-2 border-brand-dark px-10 py-4 text-base font-medium uppercase tracking-widest hover:bg-brand-dark hover:text-white transition-all duration-300">Explorar Trabalhos</a>
+            <p class="mt-6 text-base md:text-lg text-gray-600 max-w-2xl mx-auto fade-in delay-200 leading-relaxed">
+                Criação conectada ao desenvolvimento de produto, planejamento da produção, showroom e e-commerce.
+            </p>
+            <div class="mt-12 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 fade-in delay-200">
+                <a href="projetos.html" class="inline-block border-2 border-brand-dark bg-brand-dark text-white px-8 py-4 text-sm font-semibold uppercase tracking-widest hover:bg-transparent hover:text-brand-dark transition-all duration-300">Ver projetos</a>
+                <a href="assets/CV-Carolina-Martinez-Fraiz.pdf" download class="inline-block border-2 border-brand-dark px-8 py-4 text-sm font-semibold uppercase tracking-widest hover:bg-brand-dark hover:text-white transition-all duration-300">Baixar currículo</a>
+                <a href="https://linkedin.com/in/carolina-martinez-fraiz-6a53562b7" target="_blank" rel="noopener noreferrer" class="inline-block px-5 py-4 text-sm font-semibold uppercase tracking-widest hover:text-brand-accent transition-colors">LinkedIn <span aria-hidden="true">↗</span></a>
             </div>
         </div>
     </header>
+
+    <section class="bg-brand-dark text-white" aria-labelledby="atuacao-titulo">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <h2 id="atuacao-titulo" class="sr-only">Áreas de atuação</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-gray-700 border border-gray-700">
+                <div class="bg-brand-dark p-7">
+                    <p class="text-xs uppercase tracking-[0.25em] text-brand-accent font-bold mb-3">Produto</p>
+                    <p class="text-base leading-relaxed text-gray-200">Pesquisa, desenvolvimento, apresentação e organização de produtos de moda.</p>
+                </div>
+                <div class="bg-brand-dark p-7">
+                    <p class="text-xs uppercase tracking-[0.25em] text-brand-accent font-bold mb-3">Produção</p>
+                    <p class="text-base leading-relaxed text-gray-200">PCP, cadastro de produtos, elaboração de grades e apoio à interface entre áreas.</p>
+                </div>
+                <div class="bg-brand-dark p-7">
+                    <p class="text-xs uppercase tracking-[0.25em] text-brand-accent font-bold mb-3">Comercial digital</p>
+                    <p class="text-base leading-relaxed text-gray-200">Catálogo, fotografia de produto, e-commerce e comunicação para redes sociais.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- Sobre Mim Section -->
     <section id="sobre" class="py-24 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
                 <div class="overflow-hidden rounded-lg shadow-lg">
-                    <img src="fotos/WhatsApp Image 2026-08-24 at 22.29.46.jpeg" alt="Carolina Martinez Fraiz" class="w-full h-auto object-cover transition-transform duration-700 ease-in-out hover:scale-110">
+                    <img src="assets/carolina-perfil.jpg" alt="Carolina Martinez Fraiz" width="1350" height="1800" loading="lazy" decoding="async" class="w-full h-auto object-cover transition-transform duration-700 ease-in-out hover:scale-110">
                 </div>
                 <div>
                     <h2 class="text-4xl lg:text-5xl font-serif font-bold mb-8">Sobre Mim</h2>
@@ -114,12 +151,12 @@
                     </p>
                     <div class="grid grid-cols-2 gap-8 border-t border-gray-200 pt-8">
                         <div>
-                            <h4 class="font-bold uppercase text-sm tracking-widest text-brand-accent mb-3">Softwares</h4>
+                            <h3 class="font-bold uppercase text-sm tracking-widest text-brand-accent mb-3">Softwares</h3>
                             <p class="text-base text-gray-700 leading-relaxed">Adobe Illustrator, Photoshop, CorelDRAW, Power BI, Canva</p>
                         </div>
                         <div>
-                            <h4 class="font-bold uppercase text-sm tracking-widest text-brand-accent mb-3">Habilidades</h4>
-                            <p class="text-base text-gray-700 leading-relaxed">PCP, Fichas Técnicas, Showroom, E-commerce, Malharia, Tecido Plano</p>
+                            <h3 class="font-bold uppercase text-sm tracking-widest text-brand-accent mb-3">Habilidades</h3>
+                            <p class="text-base text-gray-700 leading-relaxed">PCP, cadastro de produtos, grades, showroom, e-commerce, malharia e tecido plano</p>
                         </div>
                     </div>
                 </div>
@@ -141,12 +178,13 @@
                 <!-- Atualizado para virar um link <a> -->
                 <a href="projetos.html#trapulco" class="block project-card group bg-white shadow-md overflow-hidden cursor-pointer rounded-sm">
                     <div class="overflow-hidden h-[450px] relative bg-gray-100">
-                        <img src="fotos/WhatsApp Image 2026-08-24 at 22.08.26.jpeg" alt="Bolsas em Trapulco" class="project-img w-full h-full object-cover transition-transform duration-700">
+                        <img src="assets/trapulco-01.jpg" alt="Bolsa criada com a técnica de trapulco" width="1600" height="1200" loading="lazy" decoding="async" class="project-img w-full h-full object-cover transition-transform duration-700">
                     </div>
                     <div class="p-8">
                         <span class="text-sm text-brand-accent uppercase tracking-widest font-bold">Acessórios / FMU & FAM</span>
                         <h3 class="text-2xl font-serif font-bold mt-3 mb-4">Bolsas em Trapulco</h3>
                         <p class="text-gray-600 text-base leading-relaxed">Desenvolvimento e confecção manual de bolsas semi-circulares com alças vazadas, explorando construção e volumetria acolchoada apresentadas em desfile.</p>
+                        <span class="inline-block mt-6 text-sm font-semibold uppercase tracking-widest text-brand-accent">Ver case <span aria-hidden="true">→</span></span>
                     </div>
                 </a>
 
@@ -154,12 +192,13 @@
                 <!-- Atualizado para virar um link <a> -->
                 <a href="projetos.html#passarela" class="block project-card group bg-white shadow-md overflow-hidden cursor-pointer rounded-sm">
                     <div class="overflow-hidden h-[450px] relative bg-gray-100">
-                        <img src="fotos/WhatsApp Image 2026-08-24 at 22.08.31 (1).jpeg" alt="Desfile Tecido Plano" class="project-img w-full h-full object-cover transition-transform duration-700 grayscale">
+                        <img src="assets/tecido-plano-01.jpg" alt="Look da coleção de tecido plano na passarela" width="720" height="1600" loading="lazy" decoding="async" class="project-img w-full h-full object-cover transition-transform duration-700 grayscale">
                     </div>
                     <div class="p-8">
                         <span class="text-sm text-brand-accent uppercase tracking-widest font-bold">Passarela / FAM</span>
                         <h3 class="text-2xl font-serif font-bold mt-3 mb-4">Coleção Tecido Plano</h3>
                         <p class="text-gray-600 text-base leading-relaxed">Desenvolvimento de conceito, modelagem e confecção para desfile. Destaque para o look com referências dark/acetinado, correntes e alfaiataria desconstruída.</p>
+                        <span class="inline-block mt-6 text-sm font-semibold uppercase tracking-widest text-brand-accent">Ver case <span aria-hidden="true">→</span></span>
                     </div>
                 </a>
 
@@ -167,15 +206,19 @@
                 <!-- Atualizado para virar um link <a> -->
                 <a href="projetos.html#drop" class="block project-card group bg-white shadow-md overflow-hidden cursor-pointer rounded-sm">
                     <div class="overflow-hidden h-[450px] relative bg-gray-100">
-                        <img src="fotos/WhatsApp Image 2026-08-24 at 22.29.45 (1).jpeg" alt="Vestidos Veludo Externas" class="project-img w-full h-full object-cover transition-transform duration-700">
+                        <img src="assets/drop-vestido-01.jpg" alt="Ensaio externo do drop de vestidos em veludo" width="1350" height="1800" loading="lazy" decoding="async" class="project-img w-full h-full object-cover transition-transform duration-700">
                     </div>
                     <div class="p-8">
                         <span class="text-sm text-brand-accent uppercase tracking-widest font-bold">Direção Criativa / Drop</span>
                         <h3 class="text-2xl font-serif font-bold mt-3 mb-4">Criação de Marca & Drop</h3>
                         <p class="text-gray-600 text-base leading-relaxed">Idealização, precificação e confecção de dois vestidos focados em malharia (veludo com mangas translúcidas), validados através de styling e ensaio fotográfico externo.</p>
+                        <span class="inline-block mt-6 text-sm font-semibold uppercase tracking-widest text-brand-accent">Ver case <span aria-hidden="true">→</span></span>
                     </div>
                 </a>
 
+            </div>
+            <div class="text-center mt-14">
+                <a href="projetos.html" class="inline-block border-2 border-brand-dark px-8 py-4 text-sm font-semibold uppercase tracking-widest hover:bg-brand-dark hover:text-white transition-colors">Conhecer todos os projetos</a>
             </div>
         </div>
     </section>
@@ -188,9 +231,7 @@
             <div class="relative border-l-2 border-gray-200 ml-4 md:ml-0">
                 <!-- Experiência 1 -->
                 <div class="mb-14 ml-10">
-                    <span class="absolute flex items-center justify-center w-8 h-8 bg-brand-accent rounded-full -left-4 ring-8 ring-white">
-                        <i class="fas fa-briefcase text-white text-sm"></i>
-                    </span>
+                    <span class="absolute flex items-center justify-center w-8 h-8 bg-brand-accent rounded-full -left-4 ring-8 ring-white" aria-hidden="true"><span class="w-2 h-2 bg-white rounded-full"></span></span>
                     <h3 class="flex flex-col sm:flex-row sm:items-center mb-2 text-xl font-bold text-gray-900">
                         Auxiliar de PCP 
                         <span class="bg-gray-100 text-gray-800 text-sm font-medium sm:ml-4 mt-2 sm:mt-0 px-3 py-1 rounded w-fit">Razon Jeans</span>
@@ -201,9 +242,7 @@
                 
                 <!-- Experiência 2 -->
                 <div class="mb-14 ml-10">
-                    <span class="absolute flex items-center justify-center w-8 h-8 bg-brand-dark rounded-full -left-4 ring-8 ring-white">
-                        <i class="fas fa-store text-white text-sm"></i>
-                    </span>
+                    <span class="absolute flex items-center justify-center w-8 h-8 bg-brand-dark rounded-full -left-4 ring-8 ring-white" aria-hidden="true"><span class="w-2 h-2 bg-white rounded-full"></span></span>
                     <h3 class="flex flex-col sm:flex-row sm:items-center mb-2 text-xl font-bold text-gray-900">
                         Proprietária & E-commerce 
                         <span class="bg-gray-100 text-gray-800 text-sm font-medium sm:ml-4 mt-2 sm:mt-0 px-3 py-1 rounded w-fit">Sugar Clouds</span>
@@ -214,9 +253,7 @@
 
                 <!-- Educação -->
                 <div class="ml-10">
-                    <span class="absolute flex items-center justify-center w-8 h-8 bg-gray-300 rounded-full -left-4 ring-8 ring-white">
-                        <i class="fas fa-graduation-cap text-gray-700 text-sm"></i>
-                    </span>
+                    <span class="absolute flex items-center justify-center w-8 h-8 bg-gray-300 rounded-full -left-4 ring-8 ring-white" aria-hidden="true"><span class="w-2 h-2 bg-gray-700 rounded-full"></span></span>
                     <h3 class="flex flex-col sm:flex-row sm:items-center mb-2 text-xl font-bold text-gray-900">
                         Tecnologia em Design de Moda 
                         <span class="bg-gray-100 text-gray-800 text-sm font-medium sm:ml-4 mt-2 sm:mt-0 px-3 py-1 rounded w-fit">FAM</span>
@@ -227,14 +264,18 @@
         </div>
     </section>
 
+    </main>
+
     <!-- Contato Footer -->
     <footer id="contato" class="bg-brand-dark text-white py-16">
         <div class="max-w-7xl mx-auto px-4 text-center">
-            <h2 class="text-4xl font-serif mb-8">Vamos criar algo juntos?</h2>
+            <h2 class="text-4xl font-serif mb-4">Vamos conversar sobre produto e produção?</h2>
+            <p class="text-gray-300 mb-8 max-w-2xl mx-auto">Entre em contato para oportunidades em desenvolvimento de produto, PCP, design de moda e e-commerce.</p>
             <div class="flex flex-col md:flex-row justify-center items-center space-y-6 md:space-y-0 md:space-x-10 mb-10 text-lg">
-                <a href="mailto:carolinamfraiz@gmail.com" class="hover:text-brand-accent transition-colors"><i class="fas fa-envelope mr-3"></i>carolinamfraiz@gmail.com</a>
-                <a href="tel:11995873576" class="hover:text-brand-accent transition-colors"><i class="fas fa-phone mr-3"></i>(11) 99587-3576</a>
-                <a href="https://linkedin.com/in/carolina-martinez-fraiz-6a53562b7" target="_blank" class="hover:text-brand-accent transition-colors"><i class="fab fa-linkedin mr-3"></i>LinkedIn</a>
+                <a href="mailto:carolinamfraiz@gmail.com" class="hover:text-brand-accent transition-colors">E-mail</a>
+                <a href="tel:+5511995873576" class="hover:text-brand-accent transition-colors">Telefone</a>
+                <a href="https://linkedin.com/in/carolina-martinez-fraiz-6a53562b7" target="_blank" rel="noopener noreferrer" class="hover:text-brand-accent transition-colors">LinkedIn <span aria-hidden="true">↗</span></a>
+                <a href="assets/CV-Carolina-Martinez-Fraiz.pdf" download class="hover:text-brand-accent transition-colors">Currículo <span aria-hidden="true">↓</span></a>
             </div>
             <p class="text-base text-gray-400 mt-12 border-t border-gray-800 pt-10">
                 &copy; 2026 Carolina Martinez Fraiz. Todos os direitos reservados. <br>
@@ -248,8 +289,25 @@
         // Menu Mobile Toggle
         function toggleMenu() {
             const menu = document.getElementById('mobile-menu');
-            menu.classList.toggle('hidden');
+            const button = document.getElementById('menu-button');
+            const isOpen = !menu.classList.toggle('hidden');
+            button.setAttribute('aria-expanded', String(isOpen));
+            button.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+            document.getElementById('menu-label').textContent = isOpen ? 'Fechar' : 'Menu';
         }
+
+        document.querySelectorAll('#mobile-menu a').forEach((link) => {
+            link.addEventListener('click', () => {
+                if (!document.getElementById('mobile-menu').classList.contains('hidden')) toggleMenu();
+            });
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !document.getElementById('mobile-menu').classList.contains('hidden')) {
+                toggleMenu();
+                document.getElementById('menu-button').focus();
+            }
+        });
 
         // Navbar Shadow on Scroll
         window.addEventListener('scroll', () => {
